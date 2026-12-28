@@ -1,0 +1,110 @@
+name: Vérifier et construire
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  tests:
+    name: Analyse et tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  regles:
+    name: Règles Firestore
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: npm install && npm test
+        working-directory: firebase/tests
+
+  ocr:
+    name: Trois tickets avec ML Kit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Accélération matérielle de l'émulateur
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - run: flutter pub get
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          disable-animations: true
+          script: flutter test integration_test/ocr_tickets_test.dart
+
+  apk:
+    name: APK Android
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Paramètres Firebase
+        env:
+          FIREBASE_JSON: ${{ secrets.FIREBASE_JSON }}
+        run: |
+          if [ -n "$FIREBASE_JSON" ]; then
+            printf '%s' "$FIREBASE_JSON" > config/firebase.json
+          else
+            cp config/firebase.exemple.json config/firebase.json
+            echo "::warning::Secret FIREBASE_JSON absent : l'APK affichera l'écran « Firebase n'est pas configuré »."
+          fi
+      - name: Clé de signature
+        env:
+          CLE_BASE64: ${{ secrets.CLE_BASE64 }}
+          CLE_MOT_DE_PASSE: ${{ secrets.CLE_MOT_DE_PASSE }}
+        run: |
+          if [ -n "$CLE_BASE64" ]; then
+            printf '%s' "$CLE_BASE64" | base64 -d > android/fleet-manager.jks
+            {
+              echo "storeFile=fleet-manager.jks"
+              echo "storePassword=$CLE_MOT_DE_PASSE"
+              echo "keyAlias=fleet"
+              echo "keyPassword=$CLE_MOT_DE_PASSE"
+            } > android/key.properties
+          else
+            echo "::warning::Secret CLE_BASE64 absent : l'APK est signé avec la clé de débogage."
+          fi
+      - run: flutter pub get
+      - run: flutter build apk --release --split-per-abi --dart-define-from-file=config/firebase.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fleet-manager-apk
+          path: build/app/outputs/flutter-apk/*-release.apk

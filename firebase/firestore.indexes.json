@@ -1,0 +1,37 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "conducteurs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "conducteur_uid", "order": "ASCENDING" },
+        { "fieldPath": "maj_serveur", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "affectations",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "conducteur_uid", "order": "ASCENDING" },
+        { "fieldPath": "maj_serveur", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "bons_carburant",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "conducteur_uid", "order": "ASCENDING" },
+        { "fieldPath": "maj_serveur", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "historique_validations",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "conducteur_uid", "order": "ASCENDING" },
+        { "fieldPath": "maj_serveur", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

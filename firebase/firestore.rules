@@ -1,0 +1,199 @@
+rules_version = '2';
+
+// Droits de Fleet Manager, vérifiés par le serveur. Ils reprennent ceux de
+// lib/services/droits.dart : une application modifiée ne peut pas les éviter.
+service cloud.firestore {
+  match /databases/{base}/documents {
+
+    // --- Fonctions communes -------------------------------------------------
+
+    function connecte() {
+      return request.auth != null;
+    }
+
+    function moi() {
+      return request.auth.uid;
+    }
+
+    function monProfil() {
+      return get(/databases/$(base)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function actif() {
+      return connecte() && monProfil().actif == 1;
+    }
+
+    function gestion() {
+      return actif() && monProfil().role in ['gestionnaire', 'administrateur'];
+    }
+
+    function administrateur() {
+      return actif() && monProfil().role == 'administrateur';
+    }
+
+    // Le document envoyé, ou celui déjà enregistré, concerne l'utilisateur.
+    function envoyeEstMien() {
+      return request.resource.data.conducteur_uid == moi();
+    }
+
+    function existantEstMien() {
+      return resource.data.conducteur_uid == moi();
+    }
+
+    // Un envoi commence par lire le document, qui n'existe pas encore pour une
+    // création : cette lecture vide doit être permise.
+    function lectureAutorisee() {
+      return actif() && (resource == null || gestion() || existantEstMien());
+    }
+
+    function versionSuivante() {
+      return request.resource.data.version == resource.data.version + 1;
+    }
+
+    // --- Comptes ------------------------------------------------------------
+
+    match /users/{uid} {
+      allow get: if connecte() && (moi() == uid || gestion());
+      allow list: if gestion();
+
+      // Inscription : chacun crée son profil, toujours comme conducteur.
+      allow create: if connecte()
+        && moi() == uid
+        && request.resource.data.id == uid
+        && request.resource.data.uid_distant == uid
+        && request.resource.data.role == 'conducteur'
+        && request.resource.data.actif == 1
+        && request.resource.data.email == request.auth.token.email;
+
+      // Chacun modifie ses coordonnées. Seul un administrateur change un rôle
+      // ou l'activation d'un compte, et jamais les siens.
+      allow update: if actif()
+        && request.resource.data.diff(resource.data).unchangedKeys()
+             .hasAll(['id', 'uid_distant', 'email'])
+        && versionSuivante()
+        && (
+          (moi() == uid && request.resource.data.diff(resource.data).unchangedKeys()
+             .hasAll(['role', 'actif']))
+          || (moi() != uid && administrateur())
+        );
+    }
+
+    // --- Référentiels -------------------------------------------------------
+
+    match /stations/{id} {
+      allow read: if actif();
+      allow create, update: if gestion() && request.resource.data.id == id;
+    }
+
+    match /vehicules/{id} {
+      allow read: if actif();
+      allow create, update: if gestion() && request.resource.data.id == id;
+    }
+
+    match /conducteurs/{id} {
+      allow read: if lectureAutorisee();
+      allow create, update: if gestion() && request.resource.data.id == id;
+
+      // Fiche créée à l'inscription, en même temps que le profil.
+      allow create: if connecte()
+        && id == moi()
+        && request.resource.data.id == id
+        && request.resource.data.user_id == moi()
+        && request.resource.data.demo == 0
+        && envoyeEstMien();
+    }
+
+    match /affectations/{id} {
+      allow read: if lectureAutorisee();
+      allow create, update: if gestion() && request.resource.data.id == id;
+    }
+
+    // --- Bons de carburant --------------------------------------------------
+
+    function bonCoherent(bon, id) {
+      return bon.id == id
+        && bon.litres > 0
+        && bon.prix_unitaire > 0
+        && bon.montant > 0
+        && bon.statut in ['cree', 'en_attente', 'valide', 'rejete'];
+    }
+
+    function nonDecide(bon) {
+      return bon.statut in ['cree', 'en_attente'];
+    }
+
+    match /bons_carburant/{id} {
+      allow read: if lectureAutorisee();
+
+      allow create: if actif()
+        && bonCoherent(request.resource.data, id)
+        && (
+          // Seule la démonstration contient des bons déjà validés.
+          (gestion() && request.resource.data.demo == 1)
+          || (
+            nonDecide(request.resource.data)
+            && request.resource.data.auteur_id == moi()
+            && (gestion() || envoyeEstMien())
+          )
+        );
+
+      allow update: if actif()
+        && bonCoherent(request.resource.data, id)
+        && versionSuivante()
+        && request.resource.data.auteur_id == resource.data.auteur_id
+        && (
+          (gestion() && resource.data.demo == 1)
+          // Un bon validé est verrouillé pour tout le monde.
+          || (resource.data.statut != 'valide' && (modificationSimple() || decision()))
+        );
+
+      // Correction, nouvelle soumission ou suppression d'un bon non validé.
+      function modificationSimple() {
+        return (gestion() || (existantEstMien() && envoyeEstMien()))
+          && (
+            nonDecide(request.resource.data)
+            || request.resource.data.statut == resource.data.statut
+          );
+      }
+
+      // Validation ou rejet : par un gestionnaire, jamais sur son propre bon.
+      function decision() {
+        return gestion()
+          && resource.data.statut == 'en_attente'
+          && request.resource.data.statut in ['valide', 'rejete']
+          && resource.data.auteur_id != moi();
+      }
+    }
+
+    // L'historique s'écrit une fois et ne se modifie pas.
+    match /historique_validations/{id} {
+      allow read: if lectureAutorisee();
+      allow create: if actif()
+        && request.resource.data.id == id
+        && request.resource.data.auteur_id == moi()
+        && (gestion() || envoyeEstMien());
+    }
+
+    // --- Clés uniques et photos ---------------------------------------------
+
+    // Réservation d'un numéro de bon ou d'une plaque : le premier document
+    // créé empêche tout autre élément de prendre la même valeur.
+    match /cles_uniques/{cle} {
+      allow get: if actif();
+      allow create: if gestion()
+        || (actif() && envoyeEstMien() && cle.matches('bon_.*'));
+      allow delete: if gestion() || (actif() && existantEstMien());
+    }
+
+    match /images/{nom} {
+      allow get: if actif() && (
+        resource == null
+        || gestion()
+        || resource.data.conducteur_uid == null
+        || existantEstMien()
+      );
+      allow create, update: if request.resource.data.donnees.size() < 900000
+        && (gestion() || (actif() && envoyeEstMien()));
+    }
+  }
+}

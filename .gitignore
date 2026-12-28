@@ -1,0 +1,19 @@
+# Flutter et Dart
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+*.iml
+.idea/
+.vscode/
+
+# Paramètres propres à chacun, à ne jamais publier
+config/firebase.json
+**/google-services.json
+android/key.properties
+**/*.jks
+**/*.keystore
+
+# Tests des règles
+firebase/tests/node_modules/
+firebase/tests/package-lock.json
+*-debug.log

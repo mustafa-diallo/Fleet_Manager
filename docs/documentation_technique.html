@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fleet Manager, documentation technique</title>
+<style>
+@font-face { font-family: Manrope; src: url(../assets/fonts/Manrope-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Manrope; src: url(../assets/fonts/Manrope-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Manrope; src: url(../assets/fonts/Manrope-ExtraBold.ttf); font-weight: 800; }
+* { box-sizing: border-box; }
+body { font: 11pt/1.5 Manrope, sans-serif; color: #172033; margin: 0; }
+h1 { font-size: 30pt; font-weight: 800; letter-spacing: -.8pt; line-height: 1.1; margin: 0 0 6pt; color: #142B4A; }
+h2 { font-size: 17pt; font-weight: 800; color: #142B4A; margin: 24pt 0 6pt; break-after: avoid; }
+h3 { font-size: 12.5pt; font-weight: 600; margin: 14pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 8pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+li { margin-bottom: 3pt; }
+table { break-inside: avoid; width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 10pt; line-height: 1.4; }
+th { text-align: left; font-weight: 600; color: #64748B; border-bottom: 1.4pt solid #142B4A; padding: 4pt 8pt 4pt 0; }
+td { border-bottom: .6pt solid #E2E8F0; padding: 5pt 8pt 5pt 0; vertical-align: top; }
+tr { break-inside: avoid; }
+code { font: 9.3pt/1.4 "DejaVu Sans Mono", monospace; background: #F1F5F9; padding: 1pt 3pt; border-radius: 3pt; }
+pre { background: #F1F5F9; border-radius: 6pt; padding: 9pt 11pt; margin: 6pt 0 12pt; break-inside: avoid; }
+pre code { background: none; padding: 0; white-space: pre-wrap; }
+svg { width: 100%; height: auto; display: block; margin: 8pt 0 12pt; break-inside: avoid; }
+svg text { font-family: Manrope, sans-serif; }
+.couverture { height: 250mm; display: flex; flex-direction: column; break-after: page; }
+.couverture .bas { margin-top: auto; }
+.couverture dl { display: grid; grid-template-columns: 45mm 1fr; gap: 5pt 0; margin: 0; }
+.couverture dt { color: #64748B; }
+.couverture dd { margin: 0; font-weight: 600; }
+.sous-titre { font-size: 14pt; color: #64748B; margin-bottom: 20pt; }
+.ecrans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12pt 10pt; margin: 8pt 0 12pt; }
+.ecrans.trois { grid-template-columns: repeat(3, 1fr); padding: 0 22mm; }
+figure { margin: 0; break-inside: avoid; }
+figure img { width: 100%; border: .8pt solid #CBD5E1; border-radius: 6pt; display: block; }
+figcaption { font-size: 9pt; color: #64748B; margin-top: 4pt; line-height: 1.3; }
+.note { border: .8pt solid #F59E0B; background: #FEF5E4; border-radius: 6pt; padding: 8pt 11pt; margin: 8pt 0 12pt; break-inside: avoid; }
+.saut { break-before: page; }
+</style>
+</head>
+<body>
+
+<section class="couverture">
+  <svg viewBox="0 0 100 100" style="width:22mm;margin:0 0 14mm"><rect width="100" height="100" rx="24" fill="#142B4A"/><g fill="#fff"><rect x="24" y="22" width="14" height="56" rx="4.5"/><rect x="24" y="22" width="36" height="14" rx="4.5"/><rect x="24" y="45" width="24" height="14" rx="4.5"/></g><rect x="65" y="22" width="11" height="14" rx="4.5" fill="#5B8DEF"/><rect x="53" y="45" width="11" height="14" rx="4.5" fill="#F59E0B"/></svg>
+  <h1>Fleet Manager</h1>
+  <p class="sous-titre">Gestion d’une flotte de véhicules et des bons de carburant<br>Documentation technique</p>
+  <svg viewBox="0 0 640 330" style="width:100%">
+    <image href="captures/03_tableau_de_bord.png" x="70" y="0" width="150" height="325"/>
+    <image href="captures/17_verification.png" x="245" y="0" width="150" height="325"/>
+    <image href="captures/08_bon_detail.png" x="420" y="0" width="150" height="325"/>
+    <g fill="none" stroke="#CBD5E1"><rect x="70" y="0.5" width="150" height="324"/><rect x="245" y="0.5" width="150" height="324"/><rect x="420" y="0.5" width="150" height="324"/></g>
+  </svg>
+  <div class="bas">
+    <dl>
+      <dt>Étudiant(s)</dt><dd>À compléter</dd>
+      <dt>Contribution de chacun</dt><dd>À compléter si le projet est réalisé en binôme</dd>
+      <dt>Dépôt GitHub</dt><dd>À compléter</dd>
+      <dt>Formation</dt><dd>Licence 3, Développement mobile, 2026-2027</dd>
+      <dt>Établissement</dt><dd>Université Iba Der Thiam de Thiès, UFR SET</dd>
+      <dt>Enseignant</dt><dd>Fallou Ndiaye</dd>
+    </dl>
+  </div>
+</section>
+
+<h2 style="margin-top:0">1. Présentation</h2>
+<p>Fleet Manager remplace la saisie à la main des tickets de carburant. Le conducteur photographie son ticket, l’application en lit les informations, il les vérifie, puis le gestionnaire valide ou rejette le plein. Les dépenses, les litres et la consommation de chaque véhicule en découlent.</p>
+<table>
+  <tr><th style="width:32%">Module</th><th>Fonctionnalités</th></tr>
+  <tr><td>Comptes et rôles</td><td>Inscription, connexion, mot de passe oublié, session conservée. Rôles conducteur, gestionnaire et administrateur (bonus).</td></tr>
+  <tr><td>Flotte</td><td>Véhicules, conducteurs et stations : ajout, modification, archivage ou désactivation, recherche et filtres. Affectations avec historique daté.</td></tr>
+  <tr><td>Scan des tickets</td><td>Caméra ou galerie, lecture hors ligne, formulaire de vérification qui signale les champs douteux, saisie manuelle.</td></tr>
+  <tr><td>Bons</td><td>Contrôles automatiques, brouillon, soumission, validation, rejet motivé, correction, suppression, historique complet.</td></tr>
+  <tr><td>Tableau de bord</td><td>Véhicules dont actifs, conducteurs, bons par statut, litres, dépenses du mois, consommation en L/100 km, graphiques (bonus).</td></tr>
+  <tr><td>Hors connexion</td><td>Toutes les opérations sur les bons, puis synchronisation automatique avec un état visible.</td></tr>
+</table>
+
+<h2>2. Architecture technique</h2>
+<p>L’application lit et écrit toujours dans SQLite, avec ou sans réseau. Seul le service de synchronisation échange des données métier avec Firebase : il n’existe donc qu’un seul chemin d’écriture, et l’écran affiche la même chose en ligne et hors ligne.</p>
+<svg viewBox="0 0 760 520" font-size="12" fill="#172033">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker></defs>
+  <rect width="760" height="396" rx="10" fill="#F1F5F9"/>
+  <text x="18" y="26" font-weight="600" fill="#64748B">Téléphone Android</text>
+  <g fill="#fff" stroke="#CBD5E1"><rect x="18" y="40" width="470" height="76" rx="8"/><rect x="512" y="40" width="230" height="76" rx="8"/><rect x="18" y="160" width="470" height="92" rx="8"/><rect x="512" y="160" width="230" height="92" rx="8"/><rect x="512" y="296" width="230" height="86" rx="8"/><rect x="0.5" y="440" width="759" height="76" rx="8"/></g>
+  <rect x="18" y="296" width="470" height="86" rx="8" fill="#EAF1FE" stroke="#2563EB" stroke-width="2"/>
+  <g stroke="#64748B" fill="none" stroke-width="1.3"><path d="M253 116V158" marker-end="url(#f)"/><path d="M627 116V158" marker-end="url(#f)"/><path d="M512 206H490" marker-end="url(#f)"/><path d="M253 254V294" marker-end="url(#f)" marker-start="url(#f)"/><path d="M510 339H490" marker-end="url(#f)" marker-start="url(#f)"/><path d="M627 384V438" marker-end="url(#f)" marker-start="url(#f)"/></g>
+  <g font-weight="600" font-size="13.5"><text x="34" y="64">screens/ et widgets/</text><text x="528" y="64">Écran de scan</text><text x="34" y="185">repositories/</text><text x="528" y="185">services/ocr/</text><text x="34" y="321">database/ : SQLite</text><text x="528" y="321">sync_service.dart</text><text x="18" y="465">Firebase</text></g>
+  <g fill="#475569"><text x="34" y="84">StatefulWidget et setState, un dossier par module.</text><text x="34" y="101">Aucune requête SQL ni appel Firebase dans un écran.</text><text x="528" y="84">Caméra ou galerie, puis</text><text x="528" y="101">formulaire de vérification.</text><text x="34" y="205">Vérifient le rôle avant chaque opération protégée.</text><text x="34" y="222">Appliquent les contrôles métier et l’anti-doublon.</text><text x="34" y="239">Écrivent la donnée et son envoi dans une même transaction.</text><text x="528" y="205">ML Kit lit l’image sans réseau.</text><text x="528" y="222">L’analyseur, en Dart pur,</text><text x="528" y="239">extrait et note chaque champ.</text><text x="34" y="341">Source de vérité de tout ce qui s’affiche.</text><text x="34" y="358">Un fichier par compte, et une file des envois en attente.</text><text x="528" y="341">Envoie au retour du réseau,</text><text x="528" y="358">reçoit les changements,</text><text x="528" y="375">règle les conflits.</text><text x="18" y="485">Authentication : comptes, session, mot de passe oublié.</text><text x="18" y="503">Cloud Firestore : données partagées et photos, protégées par des règles selon le rôle.</text></g>
+</svg>
+<table>
+  <tr><th style="width:26%">Dossier de <code>lib/</code></th><th>Responsabilité</th></tr>
+  <tr><td><code>core/</code></td><td>Thème, constantes, mise en forme, validation des formulaires.</td></tr>
+  <tr><td><code>models/</code></td><td>Entités et énumérations, conversion vers et depuis SQLite.</td></tr>
+  <tr><td><code>database/</code></td><td>Schéma, migrations, stations préchargées, données de démonstration.</td></tr>
+  <tr><td><code>repositories/</code></td><td>Droits, règles métier, requêtes et transactions.</td></tr>
+  <tr><td><code>services/</code></td><td>Session, authentification, synchronisation, images, OCR, accès à Firestore.</td></tr>
+  <tr><td><code>navigation/</code></td><td>Aucun écran privé n’est construit sans session ; barre du bas selon le rôle.</td></tr>
+  <tr><td><code>screens/</code>, <code>widgets/</code></td><td>Écrans par module et composants réutilisables.</td></tr>
+</table>
+<p>L’état est géré uniquement avec <code>StatefulWidget</code> et <code>setState</code>. Le composant <code>Chargeur</code> lit les données, affiche l’attente ou l’erreur, et se relance dès que la base locale change.</p>
+
+<h2>3. Choix technologiques</h2>
+<table>
+  <tr><th style="width:24%">Besoin</th><th style="width:32%">Choix</th><th>Raison</th></tr>
+  <tr><td>Framework</td><td>Flutter 3.50, Dart 3.14</td><td>Imposé. Android 7.0 (API 24) au minimum.</td></tr>
+  <tr><td>Base locale</td><td><code>sqflite</code></td><td>Le SQL reste visible et explicable, sans génération de code.</td></tr>
+  <tr><td>Données distantes</td><td>Firebase, option A du sujet</td><td>Authentification et base partagée sans serveur à héberger.</td></tr>
+  <tr><td>Photos</td><td>Firestore, images sous 700 Ko</td><td>Firebase Storage exige un compte de facturation ; le plan gratuit suffit ici.</td></tr>
+  <tr><td>OCR</td><td><code>google_mlkit_text_recognition</code></td><td>Imposé. Le modèle latin est embarqué, donc utilisable hors ligne.</td></tr>
+  <tr><td>Image</td><td><code>image_picker</code>, <code>image</code></td><td>Prise de vue, puis redressement et compression.</td></tr>
+  <tr><td>Réseau</td><td><code>connectivity_plus</code></td><td>Détecte le retour de la connexion.</td></tr>
+  <tr><td>Graphiques</td><td><code>fl_chart</code></td><td>Bonus prévu par le sujet.</td></tr>
+</table>
+
+<h2>4. Modèle de données SQLite</h2>
+<p>La base compte sept tables métier et deux tables techniques : <code>file_sync</code>, la file des envois, et <code>parametres</code>, les repères de synchronisation. Une flèche part de la clé étrangère vers la table référencée.</p>
+<svg viewBox="0 0 760 500" font-size="12" fill="#475569">
+  <g fill="#fff" stroke="#CBD5E1"><rect x="0.5" y="0.5" width="228" height="112" rx="8"/><rect x="266" y="0.5" width="228" height="112" rx="8"/><rect x="531.5" y="0.5" width="228" height="112" rx="8"/><rect x="0.5" y="190" width="228" height="112" rx="8"/><rect x="531.5" y="190" width="228" height="112" rx="8"/><rect x="266" y="398" width="228" height="96" rx="8"/></g>
+  <rect x="266" y="168" width="228" height="178" rx="8" fill="#EAF1FE" stroke="#2563EB" stroke-width="2"/>
+  <g stroke="#64748B" fill="none" stroke-width="1.3"><path d="M266 56H231" marker-end="url(#f)"/><path d="M494 56H529" marker-end="url(#f)"/><path d="M325 168V140H114V115" marker-end="url(#f)"/><path d="M435 168V140H600V115" marker-end="url(#f)"/><path d="M266 246H231" marker-end="url(#f)"/><path d="M700 112V188" marker-end="url(#f)"/><path d="M380 398V349" marker-end="url(#f)"/><path d="M494 446H645V304" marker-end="url(#f)"/></g>
+  <g font-weight="600" font-size="13.5" fill="#172033"><text x="13" y="24">vehicules</text><text x="279" y="24">affectations</text><text x="545" y="24">conducteurs</text><text x="13" y="214">stations</text><text x="279" y="192">bons_carburant</text><text x="545" y="214">users</text><text x="279" y="421">historique_validations</text></g>
+  <text x="13" y="44">immatriculation (unique)</text><text x="13" y="61">marque, modele, type, etat</text><text x="13" y="78">carburant, capacite_reservoir</text><text x="13" y="95">kilometrage, photo, archive</text>
+  <text x="279" y="44">vehicule_id, conducteur_id</text><text x="279" y="61">date_debut</text><text x="279" y="78">date_fin (vide si en cours)</text>
+  <text x="545" y="44">user_id (si compte lié)</text><text x="545" y="61">nom, prenom, telephone</text><text x="545" y="78">email, numero_permis</text><text x="545" y="95">photo, actif</text>
+  <text x="13" y="234">nom, ville, adresse</text><text x="13" y="251">contact, carburants</text><text x="13" y="268">actif</text>
+  <text x="279" y="212">numero_bon (unique)</text><text x="279" y="229">vehicule_id, conducteur_id</text><text x="279" y="246">station_id, date_heure</text><text x="279" y="263">type_carburant, litres</text><text x="279" y="280">prix_unitaire, montant</text><text x="279" y="297">kilometrage, statut, source</text><text x="279" y="314">chemin_image, auteur_id</text><text x="279" y="331">decide_par_nom, decide_le</text>
+  <text x="545" y="234">uid_distant (unique)</text><text x="545" y="251">nom, prenom, adresse</text><text x="545" y="268">telephone, email</text><text x="545" y="285">role, actif</text>
+  <text x="279" y="441">bon_id, auteur_id, action</text><text x="279" y="458">commentaire, changements</text><text x="279" y="475">date_action</text>
+</svg>
+<p>Toutes les tables métier portent aussi <code>cree_le</code>, <code>modifie_le</code>, <code>version</code>, <code>version_distante</code>, <code>statut_sync</code> et <code>supprime_le</code>.</p>
+<h3>Différences avec le schéma proposé par le sujet</h3>
+<ul>
+  <li><strong>Table <code>affectations</code>.</strong> Elle remplace <code>vehicules.conducteur_id</code>, qui ne pouvait pas conserver l’historique demandé.</li>
+  <li><strong><code>marque</code> et <code>modele</code> séparés.</strong> La recherche et le tri par marque deviennent possibles.</li>
+  <li><strong>Identifiants UUID.</strong> Ils sont créés hors ligne sans risque de collision entre deux téléphones.</li>
+  <li><strong>Suppression logique.</strong> <code>supprime_le</code> permet de transmettre la suppression aux autres appareils.</li>
+  <li><strong>Unicité après normalisation.</strong> « dk 4521 ab » et « DK-4521-AB » désignent la même plaque.</li>
+  <li><strong>Aucun mot de passe.</strong> Seul Firebase Authentication les traite.</li>
+</ul>
+
+<h2>5. Scan OCR</h2>
+<ol>
+  <li>La photo est redressée et compressée hors du fil d’affichage.</li>
+  <li>ML Kit lit le texte sur le téléphone et donne la position de chaque fragment.</li>
+  <li>Les fragments situés à la même hauteur sont réunis. Sur un ticket, le libellé et la valeur sont éloignés et l’OCR les sépare souvent.</li>
+  <li>Chaque ligne est associée à une rubrique, même mal lue : « Kilornetrage » reste un kilométrage.</li>
+  <li>Les valeurs sont normalisées : séparateurs de milliers, virgule ou point décimal, confusions O/0 et I/1.</li>
+  <li>La station, la plaque et le conducteur sont rapprochés des fiches de la base.</li>
+  <li>Chaque champ est classé : reconnu, incertain ou absent. Le formulaire surligne les deux derniers.</li>
+</ol>
+<p>Rien n’est enregistré sans confirmation. Si le montant ne correspond pas à litres × prix, les trois valeurs deviennent incertaines, car l’une d’elles a forcément été mal lue.</p>
+<h3>Pièges des tickets du sujet</h3>
+<ul>
+  <li>« TICKET DE CAISSE N° 004821 » n’est pas le numéro du bon : la ligne est reconnue et ignorée.</li>
+  <li>« Paiement : Bon de carburant », sur le ticket 2, ressemble au libellé du numéro de bon.</li>
+</ul>
+<h3>Contrôles avant soumission</h3>
+<table>
+  <tr><th style="width:27%">Contrôle</th><th>Règle</th><th style="width:19%">Effet</th></tr>
+  <tr><td>Montant</td><td>Écart avec litres × prix d’au plus 1 %, ou 10 FCFA</td><td>Bloquant</td></tr>
+  <tr><td>Quantité</td><td>Inférieure ou égale à la capacité du réservoir</td><td>Bloquant</td></tr>
+  <tr><td>Kilométrage</td><td>Supérieur au plein précédent et inférieur au suivant, selon la date du ticket</td><td>Bloquant</td></tr>
+  <tr><td>Doublon</td><td>Même numéro de bon, ou mêmes véhicule, heure, litres et montant</td><td>Bloquant</td></tr>
+  <tr><td>Carburant, véhicule, conducteur, date</td><td>Carburant compatible, fiches actives, date passée</td><td>Bloquant</td></tr>
+  <tr><td>Doublon probable, affectation, maintenance</td><td>Même montant le même jour, conducteur non affecté, véhicule en maintenance</td><td>Avertissement</td></tr>
+</table>
+<p>Un bon qui enfreint une règle bloquante peut être gardé en brouillon, au statut « Créé », sauf si son numéro existe déjà.</p>
+
+<h2>6. Rôles et sécurité</h2>
+<table>
+  <tr><th style="width:38%">Action</th><th>Conducteur</th><th>Gestionnaire</th><th>Administrateur</th></tr>
+  <tr><td>Voir les bons</td><td>Les siens</td><td>Tous</td><td>Tous</td></tr>
+  <tr><td>Saisir un bon</td><td>À son nom</td><td>Oui</td><td>Oui</td></tr>
+  <tr><td>Valider ou rejeter</td><td>Non</td><td>Sauf ses bons</td><td>Sauf ses bons</td></tr>
+  <tr><td>Gérer la flotte</td><td>Non</td><td>Oui</td><td>Oui</td></tr>
+  <tr><td>Gérer les rôles</td><td>Non</td><td>Non</td><td>Oui</td></tr>
+</table>
+<p>Chaque droit est vérifié à trois niveaux : la navigation, les dépôts (<code>lib/services/droits.dart</code>) et les règles Firestore (<code>firebase/firestore.rules</code>). Tout nouveau compte est conducteur, et personne ne peut modifier son propre rôle. Sur un téléphone partagé, chaque compte a son propre fichier SQLite.</p>
+
+<h2>7. Fonctionnement hors connexion</h2>
+<p>Seules l’inscription, la première connexion et la récupération du mot de passe exigent Internet. Chaque écriture ajoute, dans la même transaction, une ligne à <code>file_sync</code> : une donnée enregistrée ne peut pas être oubliée. L’envoi se déclenche au retour du réseau, à l’ouverture, après chaque modification et toutes les cinq minutes.</p>
+<table>
+  <tr><th style="width:42%">Situation</th><th>Résolution</th></tr>
+  <tr><td>La réponse du serveur se perd</td><td>Le nouvel essai porte le même identifiant : il ne crée pas de doublon.</td></tr>
+  <tr><td>Deux téléphones hors ligne créent le même numéro de bon ou la même plaque</td><td>Le premier envoi réserve la valeur. Le second passe en « Échec de synchronisation » et reste corrigeable.</td></tr>
+  <tr><td>Le conducteur modifie un bon que le gestionnaire vient de décider</td><td>La décision l’emporte ; la modification écartée figure dans l’historique du bon.</td></tr>
+  <tr><td>Deux gestionnaires modifient la même fiche</td><td>La modification la plus récente l’emporte.</td></tr>
+  <tr><td>Un gestionnaire redevient conducteur</td><td>Les données de la flotte sont effacées de son téléphone.</td></tr>
+</table>
+
+<h2 class="saut">8. Captures d’écran</h2>
+<p>Les données affichées sont celles de la démonstration, signalées par le badge « Démo ».</p>
+<h3>Authentification et tableau de bord</h3>
+<div class="ecrans">
+  <figure><img src="captures/01_connexion.png"><figcaption>Connexion</figcaption></figure>
+  <figure><img src="captures/02_inscription.png"><figcaption>Inscription</figcaption></figure>
+  <figure><img src="captures/03_tableau_de_bord.png"><figcaption>Tableau de bord du gestionnaire</figcaption></figure>
+  <figure><img src="captures/04_graphiques.png"><figcaption>Graphiques des dépenses</figcaption></figure>
+</div>
+<h3>Scan d’un ticket</h3>
+<div class="ecrans">
+  <figure><img src="captures/15_scan.png"><figcaption>Choix de la source</figcaption></figure>
+  <figure><img src="captures/16_photo.png"><figcaption>Aperçu avant lecture</figcaption></figure>
+  <figure><img src="captures/17_verification.png"><figcaption>Champs pré-remplis à vérifier</figcaption></figure>
+  <figure><img src="captures/18_champs_a_verifier.png"><figcaption>Champ signalé : autre conducteur sur le ticket</figcaption></figure>
+</div>
+<h3>Bons de carburant</h3>
+<div class="ecrans">
+  <figure><img src="captures/06_bons.png"><figcaption>Liste et recherche</figcaption></figure>
+  <figure><img src="captures/07_filtres.png"><figcaption>Filtres</figcaption></figure>
+  <figure><img src="captures/08_bon_detail.png"><figcaption>Fiche et décision du gestionnaire</figcaption></figure>
+  <figure><img src="captures/19_bon_rejete.png"><figcaption>Bon rejeté, vu par le conducteur</figcaption></figure>
+</div>
+<h3>Flotte</h3>
+<div class="ecrans">
+  <figure><img src="captures/10_vehicules.png"><figcaption>Véhicules</figcaption></figure>
+  <figure><img src="captures/11_vehicule_detail.png"><figcaption>Fiche d’un véhicule</figcaption></figure>
+  <figure><img src="captures/12_vehicule_formulaire.png"><figcaption>Formulaire</figcaption></figure>
+  <figure><img src="captures/14_stations.png"><figcaption>Stations préchargées</figcaption></figure>
+</div>
+<h3>Conducteurs, utilisateurs et synchronisation</h3>
+<div class="ecrans">
+  <figure><img src="captures/13_conducteurs.png"><figcaption>Conducteurs</figcaption></figure>
+  <figure><img src="captures/20_profil.png"><figcaption>Profil</figcaption></figure>
+  <figure><img src="captures/21_utilisateurs.png"><figcaption>Utilisateurs et rôles</figcaption></figure>
+  <figure><img src="captures/22_synchronisation.png"><figcaption>Quatre éléments en attente, hors ligne</figcaption></figure>
+</div>
+
+<h2 class="saut">9. Installation</h2>
+<h3>Paramètres Firebase</h3>
+<ol>
+  <li>Créer un projet sur <code>console.firebase.google.com</code> ; le plan gratuit Spark suffit.</li>
+  <li>Activer Authentication avec la méthode Adresse e-mail/Mot de passe.</li>
+  <li>Créer une base Cloud Firestore en mode production.</li>
+  <li>Ajouter une application Android de paquet <code>sn.fleetmanager.app</code> et télécharger <code>google-services.json</code>.</li>
+  <li>Produire la configuration, puis déployer les règles et les index :</li>
+</ol>
+<pre><code>dart run tool/configurer_firebase.dart chemin/vers/google-services.json
+cd firebase
+firebase deploy --only firestore --project VOTRE_PROJET</code></pre>
+<p>Le premier administrateur s’inscrit dans l’application ; son champ <code>role</code> est ensuite remplacé par <code>administrateur</code> dans la collection <code>users</code>, depuis la console Firestore.</p>
+<h3>Lancement et construction</h3>
+<pre><code>flutter pub get
+flutter run --dart-define-from-file=config/firebase.json
+flutter build apk --release --split-per-abi --dart-define-from-file=config/firebase.json</code></pre>
+<p>La clé de signature se déclare dans <code>android/key.properties</code>. Ce fichier, la clé et la configuration Firebase sont exclus du dépôt Git. Le README détaille ces étapes.</p>
+<h3>Permissions Android</h3>
+<table>
+  <tr><th style="width:36%">Permission</th><th>Usage</th></tr>
+  <tr><td><code>CAMERA</code></td><td>Photographier un ticket. En cas de refus, la galerie et la saisie manuelle restent disponibles.</td></tr>
+  <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Synchroniser et détecter le retour du réseau.</td></tr>
+  <tr><td>Galerie</td><td>Aucune : le sélecteur d’Android ne transmet que l’image choisie.</td></tr>
+</table>
+
+<h2 class="saut">10. Tests et limites</h2>
+<table>
+  <tr><th style="width:34%">Tests</th><th>Ce qu’ils vérifient</th></tr>
+  <tr><td>Contrôles métier</td><td>Chaque règle du chapitre 5, et le calcul de la consommation.</td></tr>
+  <tr><td>Dépôts et droits</td><td>Opérations sur une vraie base SQLite, accès refusés, cycle de vie des bons, statistiques.</td></tr>
+  <tr><td>Synchronisation</td><td>Coupures, réponses perdues, doublons, conflits, changement de rôle, redémarrage hors ligne.</td></tr>
+  <tr><td>Analyse des tickets</td><td>Les trois tickets, d’après la lecture réelle des images par le moteur Tesseract, à plat puis inclinés et bruités.</td></tr>
+  <tr><td>Écrans</td><td>Accès sans session, messages d’erreur, double appui, lisibilité des statuts.</td></tr>
+  <tr><td>ML Kit</td><td><code>integration_test/ocr_tickets_test.dart</code> lit les trois images originales sur un appareil Android.</td></tr>
+  <tr><td>Règles Firestore</td><td><code>firebase/tests</code>, dans l’émulateur Firebase.</td></tr>
+</table>
+<div class="note"><strong>État des essais au 28/12/2026.</strong> Les 64 tests automatiques passent, ainsi que les 15 tests des règles Firestore. Dans un émulateur Android 10, ML Kit a lu les trois tickets de l’examen : les 33 valeurs contrôlées (11 par ticket) sont exactes. L’APK signé s’y installe et s’ouvre. Restent à essayer sur un téléphone, avec le projet Firebase réel : l’inscription, la synchronisation et la photo d’un ticket imprimé. Les captures proviennent de l’application exécutée dans un navigateur, avec un serveur de test. Mettez cet encadré à jour après vos essais.</div>
+<h3>Limites connues</h3>
+<ul>
+  <li>Si un gestionnaire a déjà créé la fiche d’un conducteur qui s’inscrit ensuite, une seconde fiche apparaît : l’ancienne doit être désactivée.</li>
+  <li>Le rôle Agent de station, proposé en bonus, n’est pas réalisé.</li>
+  <li>Hors ligne, un conducteur ne connaît pas les pleins des autres : le contrôle du kilométrage est refait lors de la validation.</li>
+</ul>
+<h3>Réutilisations et aides</h3>
+<p>Bibliothèques citées au chapitre 3, police Manrope (licence OFL) et icônes Lucide (licence ISC). Le code, les tests et cette documentation ont été produits avec l’assistance de Claude (Anthropic).</p>
+
+</body>
+</html>
