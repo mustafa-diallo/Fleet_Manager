@@ -57,32 +57,39 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: Chargeur<_Donnees>(
         cle: _demo,
         charger: _charger,
-        construire: (context, donnees) => RefreshIndicator(
-          onRefresh: () => services.sync.synchroniser(forcer: true),
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              _EnTete(prenom: services.session.moi.prenom, tableau: donnees.tableau),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+        construire: (context, donnees) => Column(
+          children: [
+            const _FondBarreEtat(),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () => services.sync.synchroniser(forcer: true),
+                child: ListView(
+                  padding: EdgeInsets.zero,
                   children: [
-                    if (donnees.demoPresente) ...[
-                      ChoixSegmente<bool>(
-                        options: const [false, true],
-                        valeur: _demo,
-                        afficher: (d) => d ? 'Démonstration' : 'Données réelles',
-                        onChange: (d) => setState(() => _demo = d),
+                    _EnTete(prenom: services.session.moi.prenom, tableau: donnees.tableau),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (donnees.demoPresente) ...[
+                            ChoixSegmente<bool>(
+                              options: const [false, true],
+                              valeur: _demo,
+                              afficher: (d) => d ? 'Démonstration' : 'Données réelles',
+                              onChange: (d) => setState(() => _demo = d),
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+                          ..._contenu(context, donnees, services),
+                        ],
                       ),
-                      const SizedBox(height: 14),
-                    ],
-                    ..._contenu(context, donnees, services),
+                    ),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -142,6 +149,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 }
 
+/// Reste en place pendant le défilement : sans lui, le contenu passerait sous
+/// l'heure et la batterie.
+class _FondBarreEtat extends StatelessWidget {
+  const _FondBarreEtat();
+
+  @override
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: SystemUiOverlayStyle.light,
+    child: Container(
+      key: const Key('fond_barre_etat'),
+      width: double.infinity,
+      height: MediaQuery.paddingOf(context).top,
+      color: AppColors.marine,
+    ),
+  );
+}
+
 /// Bandeau marine : le chiffre le plus attendu, seul et en grand.
 class _EnTete extends StatelessWidget {
   const _EnTete({required this.prenom, required this.tableau});
@@ -153,39 +177,36 @@ class _EnTete extends StatelessWidget {
   Widget build(BuildContext context) {
     final textes = Theme.of(context).textTheme;
     final discret = textes.bodyMedium?.copyWith(color: const Color(0xFFB9C6DA));
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Container(
-        color: AppColors.marine,
-        padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 16, 20, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Bonjour $prenom',
-                    style: textes.titleLarge?.copyWith(color: Colors.white),
-                  ),
+    return Container(
+      color: AppColors.marine,
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Bonjour $prenom',
+                  style: textes.titleLarge?.copyWith(color: Colors.white),
                 ),
-                const BoutonSync(surFondFonce: true),
-              ],
-            ),
-            const SizedBox(height: 22),
-            Text('Dépenses de ${Formats.moisAnnee(DateTime.now())}', style: discret),
-            const SizedBox(height: 4),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                Formats.fcfa(tableau.depensesMois),
-                style: textes.displaySmall?.copyWith(color: Colors.white),
               ),
+              const BoutonSync(surFondFonce: true),
+            ],
+          ),
+          const SizedBox(height: 22),
+          Text('Dépenses de ${Formats.moisAnnee(DateTime.now())}', style: discret),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              Formats.fcfa(tableau.depensesMois),
+              style: textes.displaySmall?.copyWith(color: Colors.white),
             ),
-            const SizedBox(height: 6),
-            Text(_comparaison(), style: discret),
-          ],
-        ),
+          ),
+          const SizedBox(height: 6),
+          Text(_comparaison(), style: discret),
+        ],
       ),
     );
   }

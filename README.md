@@ -6,7 +6,7 @@ Projet réalisé pour l'examen de Développement mobile (Flutter), Licence 3, Un
 
 | Écran | Aperçu |
 |---|---|
-| Tableau de bord | ![Tableau de bord](docs/captures/03_tableau_de_bord.png) |
+| Tableau de bord | ![Tableau de bord](docs/captures/telephone/tableau_de_bord.png) |
 | Vérification du ticket | ![Vérification](docs/captures/17_verification.png) |
 | Fiche d'un bon | ![Bon](docs/captures/08_bon_detail.png) |
 

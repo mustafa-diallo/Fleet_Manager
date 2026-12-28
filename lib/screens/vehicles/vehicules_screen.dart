@@ -195,16 +195,23 @@ class CarteVehicule extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Flexible(flex: 3, child: Plaque(vehicule.immatriculation)),
-                      const SizedBox(width: 9),
                       Expanded(
-                        flex: 2,
-                        child: Text(
-                          Formats.kilometres(vehicule.kilometrage),
-                          style: textes.bodySmall,
-                          overflow: TextOverflow.ellipsis,
+                        child: Row(
+                          children: [
+                            Flexible(flex: 3, child: Plaque(vehicule.immatriculation)),
+                            const SizedBox(width: 9),
+                            Flexible(
+                              flex: 2,
+                              child: Text(
+                                Formats.kilometres(vehicule.kilometrage),
+                                style: textes.bodySmall,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
+                      const SizedBox(width: 9),
                       if (vehicule.demo) Pastille.demo(),
                     ],
                   ),

@@ -46,9 +46,9 @@ figcaption { font-size: 9pt; color: #64748B; margin-top: 4pt; line-height: 1.3; 
   <h1>Fleet Manager</h1>
   <p class="sous-titre">Gestion d’une flotte de véhicules et des bons de carburant<br>Documentation technique</p>
   <svg viewBox="0 0 640 330" style="width:100%">
-    <image href="captures/03_tableau_de_bord.png" x="70" y="0" width="150" height="325"/>
-    <image href="captures/17_verification.png" x="245" y="0" width="150" height="325"/>
-    <image href="captures/08_bon_detail.png" x="420" y="0" width="150" height="325"/>
+    <image href="captures/telephone/tableau_de_bord.png" preserveAspectRatio="xMidYMin slice" x="70" y="0" width="150" height="325"/>
+    <image href="captures/telephone/scan.png" preserveAspectRatio="xMidYMin slice" x="245" y="0" width="150" height="325"/>
+    <image href="captures/telephone/bons.png" preserveAspectRatio="xMidYMin slice" x="420" y="0" width="150" height="325"/>
     <g fill="none" stroke="#CBD5E1"><rect x="70" y="0.5" width="150" height="324"/><rect x="245" y="0.5" width="150" height="324"/><rect x="420" y="0.5" width="150" height="324"/></g>
   </svg>
   <div class="bas">
@@ -189,39 +189,45 @@ figcaption { font-size: 9pt; color: #64748B; margin-top: 4pt; line-height: 1.3; 
 </table>
 
 <h2 class="saut">8. Captures d’écran</h2>
-<p>Les données affichées sont celles de la démonstration, signalées par le badge « Démo ».</p>
-<h3>Authentification et tableau de bord</h3>
+<p>Les onze premières captures viennent du téléphone d’un étudiant, connecté au projet Firebase réel. L’email et le téléphone du profil sont masqués. Les données sont celles de la démonstration, signalées par le badge « Démo ». Le bon BC-2026-0142 a été enregistré à partir du ticket 1.</p>
+<h3>Sur le téléphone : connexion et tableau de bord</h3>
 <div class="ecrans">
-  <figure><img src="captures/01_connexion.png"><figcaption>Connexion</figcaption></figure>
-  <figure><img src="captures/02_inscription.png"><figcaption>Inscription</figcaption></figure>
-  <figure><img src="captures/03_tableau_de_bord.png"><figcaption>Tableau de bord du gestionnaire</figcaption></figure>
-  <figure><img src="captures/04_graphiques.png"><figcaption>Graphiques des dépenses</figcaption></figure>
+  <figure><img src="captures/telephone/connexion.png"><figcaption>Connexion</figcaption></figure>
+  <figure><img src="captures/telephone/tableau_de_bord.png"><figcaption>Tableau de bord, synchronisé</figcaption></figure>
+  <figure><img src="captures/telephone/graphiques.png"><figcaption>Dépenses par mois, station et carburant</figcaption></figure>
+  <figure><img src="captures/telephone/consommation.png"><figcaption>Consommation par véhicule</figcaption></figure>
 </div>
-<h3>Scan d’un ticket</h3>
+<h3>Sur le téléphone : scan, bons et véhicules</h3>
 <div class="ecrans">
-  <figure><img src="captures/15_scan.png"><figcaption>Choix de la source</figcaption></figure>
+  <figure><img src="captures/telephone/scan.png"><figcaption>Scan : caméra, galerie ou saisie manuelle</figcaption></figure>
+  <figure><img src="captures/telephone/bons.png"><figcaption>Bons, avec le ticket 1 validé</figcaption></figure>
+  <figure><img src="captures/telephone/filtre_sans_resultat.png"><figcaption>Filtre sans résultat</figcaption></figure>
+  <figure><img src="captures/telephone/vehicules.png"><figcaption>Véhicules</figcaption></figure>
+</div>
+<h3>Sur le téléphone : conducteurs, stations et profil</h3>
+<div class="ecrans trois">
+  <figure><img src="captures/telephone/conducteurs.png"><figcaption>Conducteurs</figcaption></figure>
+  <figure><img src="captures/telephone/stations.png"><figcaption>Stations préchargées</figcaption></figure>
+  <figure><img src="captures/telephone/profil.png"><figcaption>Profil de l’administrateur</figcaption></figure>
+</div>
+<p>Les captures suivantes complètent les précédentes. Elles viennent de la même application exécutée dans un navigateur, avec un serveur de test.</p>
+<h3>Complément : inscription et vérification d’un ticket</h3>
+<div class="ecrans">
+  <figure><img src="captures/02_inscription.png"><figcaption>Inscription</figcaption></figure>
   <figure><img src="captures/16_photo.png"><figcaption>Aperçu avant lecture</figcaption></figure>
   <figure><img src="captures/17_verification.png"><figcaption>Champs pré-remplis à vérifier</figcaption></figure>
   <figure><img src="captures/18_champs_a_verifier.png"><figcaption>Champ signalé : autre conducteur sur le ticket</figcaption></figure>
 </div>
-<h3>Bons de carburant</h3>
+<h3>Complément : filtres, décision et formulaire</h3>
 <div class="ecrans">
-  <figure><img src="captures/06_bons.png"><figcaption>Liste et recherche</figcaption></figure>
   <figure><img src="captures/07_filtres.png"><figcaption>Filtres</figcaption></figure>
   <figure><img src="captures/08_bon_detail.png"><figcaption>Fiche et décision du gestionnaire</figcaption></figure>
   <figure><img src="captures/19_bon_rejete.png"><figcaption>Bon rejeté, vu par le conducteur</figcaption></figure>
+  <figure><img src="captures/12_vehicule_formulaire.png"><figcaption>Formulaire d’un véhicule</figcaption></figure>
 </div>
-<h3>Flotte</h3>
-<div class="ecrans">
-  <figure><img src="captures/10_vehicules.png"><figcaption>Véhicules</figcaption></figure>
+<h3>Complément : véhicule, rôles et synchronisation</h3>
+<div class="ecrans trois">
   <figure><img src="captures/11_vehicule_detail.png"><figcaption>Fiche d’un véhicule</figcaption></figure>
-  <figure><img src="captures/12_vehicule_formulaire.png"><figcaption>Formulaire</figcaption></figure>
-  <figure><img src="captures/14_stations.png"><figcaption>Stations préchargées</figcaption></figure>
-</div>
-<h3>Conducteurs, utilisateurs et synchronisation</h3>
-<div class="ecrans">
-  <figure><img src="captures/13_conducteurs.png"><figcaption>Conducteurs</figcaption></figure>
-  <figure><img src="captures/20_profil.png"><figcaption>Profil</figcaption></figure>
   <figure><img src="captures/21_utilisateurs.png"><figcaption>Utilisateurs et rôles</figcaption></figure>
   <figure><img src="captures/22_synchronisation.png"><figcaption>Quatre éléments en attente, hors ligne</figcaption></figure>
 </div>
@@ -263,7 +269,7 @@ flutter build apk --release --split-per-abi --dart-define-from-file=config/fireb
   <tr><td>ML Kit</td><td><code>integration_test/ocr_tickets_test.dart</code> lit les trois images originales sur un appareil Android.</td></tr>
   <tr><td>Règles Firestore</td><td><code>firebase/tests</code>, dans l’émulateur Firebase.</td></tr>
 </table>
-<div class="note"><strong>État des essais au 28/12/2026.</strong> Les 64 tests automatiques passent, ainsi que les 15 tests des règles Firestore. Dans un émulateur Android 10, ML Kit a lu les trois tickets de l’examen : les 33 valeurs contrôlées (11 par ticket) sont exactes. L’APK signé s’y installe et s’ouvre. Les étudiants ont ensuite installé l’APK sur un téléphone et l’ont utilisé avec le projet Firebase réel&nbsp;: inscription, passage au rôle administrateur, chargement de la démonstration, scan d’un ticket et validation avec un deuxième compte. Les captures du chapitre 8 proviennent de l’application exécutée dans un navigateur, avec un serveur de test.</div>
+<div class="note"><strong>État des essais au 28/12/2026.</strong> Les 65 tests automatiques passent, ainsi que les 15 tests des règles Firestore. Dans un émulateur Android 10, ML Kit a lu les trois tickets de l’examen : les 33 valeurs contrôlées (11 par ticket) sont exactes. L’APK signé s’y installe et s’ouvre. Les étudiants ont ensuite installé l’APK sur un téléphone et l’ont utilisé avec le projet Firebase réel&nbsp;: inscription, passage au rôle administrateur, chargement de la démonstration, scan d’un ticket et validation avec un deuxième compte. Ces essais portaient sur la version 1.0.0. La version 1.0.1 corrige ensuite deux défauts d’affichage : l’accueil passait sous l’heure et la batterie pendant le défilement, et les badges « Démo » étaient mal alignés dans les listes.</div>
 <h3>Limites connues</h3>
 <ul>
   <li>Si un gestionnaire a déjà créé la fiche d’un conducteur qui s’inscrit ensuite, une seconde fiche apparaît : l’ancienne doit être désactivée.</li>

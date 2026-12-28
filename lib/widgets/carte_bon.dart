@@ -48,16 +48,23 @@ class CarteBon extends StatelessWidget {
             const SizedBox(height: 12),
             Row(
               children: [
-                Flexible(child: Plaque(detail.immatriculation)),
-                const SizedBox(width: 9),
                 Expanded(
-                  child: Text(
-                    detail.conducteur,
-                    style: textes.bodySmall?.copyWith(color: AppColors.texte),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  child: Row(
+                    children: [
+                      Flexible(child: Plaque(detail.immatriculation)),
+                      const SizedBox(width: 9),
+                      Flexible(
+                        child: Text(
+                          detail.conducteur,
+                          style: textes.bodySmall?.copyWith(color: AppColors.texte),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+                const SizedBox(width: 9),
                 if (bon.demo) ...[Pastille.demo(), const SizedBox(width: 9)],
                 IconeSync(bon.suivi.statutSync),
               ],

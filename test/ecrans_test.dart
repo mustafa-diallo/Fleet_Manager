@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:fleet_manager/app.dart';
 import 'package:fleet_manager/core/theme/app_theme.dart';
 import 'package:fleet_manager/models/enums.dart';
@@ -78,5 +81,44 @@ void main() {
     for (final statut in StatutBon.values) {
       expect(find.text(statut.libelle), findsOneWidget);
     }
+  });
+
+  testWidgets('sur l’accueil, le contenu défile sous un bandeau fixe, pas sous l’heure', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(720, 1600)
+      ..devicePixelRatio = 1.75
+      ..padding = const FakeViewPadding(top: 56, bottom: 84);
+    addTearDown(tester.view.reset);
+    final dossier = Directory.systemTemp.createTempSync('fleet_manager');
+    addTearDown(() => dossier.deleteSync(recursive: true));
+    final telephone = Telephone(ServeurMemoire(), preparerFabrique(), dossier: dossier.path);
+    Future<void> attendre() async {
+      for (var i = 0; i < 10; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+    }
+
+    await tester.runAsync(() async {
+      await telephone.inscrire('Mariama', 'Ndiaye', role: 'administrateur');
+      await telephone.services.demo.charger();
+    });
+    await tester.pumpWidget(FleetManagerApp(services: telephone.services));
+    await attendre();
+    final bandeau = find.byKey(const Key('fond_barre_etat'));
+    expect(tester.getRect(bandeau), const Rect.fromLTWH(0, 0, 720 / 1.75, 32));
+
+    await tester.tap(find.text('Démonstration'));
+    await attendre();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+    await attendre();
+    expect(find.text('Bonjour Mariama').hitTestable(), findsNothing);
+    expect(tester.getRect(bandeau).top, 0);
+    expect(tester.getRect(find.byType(ListView).first).top, 32);
+    await tester.pumpWidget(const SizedBox());
+    unawaited(telephone.services.sync.arreter());
+    await attendre();
   });
 }
