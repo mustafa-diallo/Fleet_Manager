@@ -146,6 +146,15 @@ docs/            documentation technique et captures
 
 La documentation complète se trouve dans [docs/documentation_technique.pdf](docs/documentation_technique.pdf).
 
+## Auteurs
+
+Projet réalisé en binôme, Licence 3 Informatique, Université Iba Der Thiam de Thiès (UFR SET), 2026-2027.
+
+- **Mouhamadou Moustapha Diallo** : connexion et rôles, scan des tickets, Firebase et synchronisation, APK
+- **Mohamadou Bassirou Samb** : base SQLite, véhicules, conducteurs et stations, bons de carburant, tableau de bord
+
+Le code, les tests et la documentation ont été produits avec l'assistance de Claude (Anthropic).
+
 ## Licences
 
 Police Manrope (SIL Open Font License 1.1) et icônes Lucide (licence ISC), jointes dans `assets/fonts/`.

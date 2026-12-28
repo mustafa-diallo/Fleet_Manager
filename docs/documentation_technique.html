@@ -53,9 +53,9 @@ figcaption { font-size: 9pt; color: #64748B; margin-top: 4pt; line-height: 1.3; 
   </svg>
   <div class="bas">
     <dl>
-      <dt>Étudiant(s)</dt><dd>À compléter</dd>
-      <dt>Contribution de chacun</dt><dd>À compléter si le projet est réalisé en binôme</dd>
-      <dt>Dépôt GitHub</dt><dd>À compléter</dd>
+      <dt>Étudiants</dt><dd>Mouhamadou Moustapha Diallo<br>Mohamadou Bassirou Samb</dd>
+      <dt>Contribution de chacun</dt><dd>Voir le chapitre 11</dd>
+      <dt>Dépôt GitHub</dt><dd><a href="https://github.com/mustafa-diallo/fleet_manager" style="color:#2563EB;text-decoration:none">github.com/mustafa-diallo/fleet_manager</a></dd>
       <dt>Formation</dt><dd>Licence 3, Développement mobile, 2026-2027</dd>
       <dt>Établissement</dt><dd>Université Iba Der Thiam de Thiès, UFR SET</dd>
       <dt>Enseignant</dt><dd>Fallou Ndiaye</dd>
@@ -263,7 +263,7 @@ flutter build apk --release --split-per-abi --dart-define-from-file=config/fireb
   <tr><td>ML Kit</td><td><code>integration_test/ocr_tickets_test.dart</code> lit les trois images originales sur un appareil Android.</td></tr>
   <tr><td>Règles Firestore</td><td><code>firebase/tests</code>, dans l’émulateur Firebase.</td></tr>
 </table>
-<div class="note"><strong>État des essais au 28/12/2026.</strong> Les 64 tests automatiques passent, ainsi que les 15 tests des règles Firestore. Dans un émulateur Android 10, ML Kit a lu les trois tickets de l’examen : les 33 valeurs contrôlées (11 par ticket) sont exactes. L’APK signé s’y installe et s’ouvre. Restent à essayer sur un téléphone, avec le projet Firebase réel : l’inscription, la synchronisation et la photo d’un ticket imprimé. Les captures proviennent de l’application exécutée dans un navigateur, avec un serveur de test. Mettez cet encadré à jour après vos essais.</div>
+<div class="note"><strong>État des essais au 28/12/2026.</strong> Les 64 tests automatiques passent, ainsi que les 15 tests des règles Firestore. Dans un émulateur Android 10, ML Kit a lu les trois tickets de l’examen : les 33 valeurs contrôlées (11 par ticket) sont exactes. L’APK signé s’y installe et s’ouvre. Les étudiants ont ensuite installé l’APK sur un téléphone et l’ont utilisé avec le projet Firebase réel&nbsp;: inscription, passage au rôle administrateur, chargement de la démonstration, scan d’un ticket et validation avec un deuxième compte. Les captures du chapitre 8 proviennent de l’application exécutée dans un navigateur, avec un serveur de test.</div>
 <h3>Limites connues</h3>
 <ul>
   <li>Si un gestionnaire a déjà créé la fiche d’un conducteur qui s’inscrit ensuite, une seconde fiche apparaît : l’ancienne doit être désactivée.</li>
@@ -272,6 +272,17 @@ flutter build apk --release --split-per-abi --dart-define-from-file=config/fireb
 </ul>
 <h3>Réutilisations et aides</h3>
 <p>Bibliothèques citées au chapitre 3, police Manrope (licence OFL) et icônes Lucide (licence ISC). Le code, les tests et cette documentation ont été produits avec l’assistance de Claude (Anthropic).</p>
+
+<h2>11. Contribution de chacun</h2>
+<p>Le code a été produit avec l’assistance de Claude. Le binôme s’est réparti les modules : chacun a la charge de ceux de sa colonne et les présente. Les deux étudiants doivent pouvoir expliquer l’ensemble du code.</p>
+<table>
+  <tr><th style="width:50%">Mouhamadou Moustapha Diallo</th><th>Mohamadou Bassirou Samb</th></tr>
+  <tr><td>Connexion, inscription, session et rôles<br><code>screens/auth</code>, <code>services/droits.dart</code></td><td>Base SQLite et accès aux données<br><code>database</code>, <code>repositories</code></td></tr>
+  <tr><td>Scan des tickets et contrôles de saisie<br><code>services/ocr</code>, <code>services/controles_bon.dart</code></td><td>Véhicules, conducteurs, affectations et stations<br><code>screens/vehicles</code>, <code>drivers</code>, <code>stations</code></td></tr>
+  <tr><td>Firebase, synchronisation et règles de sécurité<br><code>services/sync_service.dart</code>, <code>firebase</code></td><td>Liste, filtres, détail et validation des bons<br><code>screens/fuel_tickets</code></td></tr>
+  <tr><td>Configuration Firebase, APK signé et dépôt GitHub</td><td>Tableau de bord et graphiques<br><code>screens/dashboard</code></td></tr>
+  <tr><td colspan="2">En commun : essais sur téléphone, interface et documentation</td></tr>
+</table>
 
 </body>
 </html>
